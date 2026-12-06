@@ -1,82 +1,53 @@
-# MiniStore
+# MiniStore | Sistema de gestão comercial
 
-Sistema web com objetivo didático desenvolvido com Flask + MariaDB.
+Projeto acadêmico de Análise e Desenvolvimento de Sistemas, desenvolvido a partir de uma base didática em Flask e MariaDB.
 
+## Funcionalidades
 
-## Pré-requisitos
+- Dashboard e cadastro de clientes.
+- Cadastro, edição, listagem e exclusão de categorias e produtos.
+- Registro de vendas com itens, quantidades e cálculo do total.
+- Persistência em banco de dados relacional.
 
-- Python 3.x
-- MariaDB instalado e rodando
-- Git configurado
+## Tecnologias
 
-## Instalação
+Python · Flask · MariaDB · SQL · Jinja2 · HTML · CSS · JavaScript
 
-### 1. Clone o repositório do professor
+## Executar localmente
+
+Pré-requisitos: Python 3, Git e MariaDB em execução.
 
 ```bash
-git clone https://github.com/gutosolar72/ministore.git
+git clone https://github.com/EmillyLiima/ministore.git
 cd ministore
+python -m venv .venv
 ```
 
-### 2. Desvincule do repositório original e conecte ao seu
-
-```bash
-git remote remove origin
-git remote add origin https://github.com/SEU_USUARIO/ministore.git
-git push -u origin main
-```
-
-### 3. Crie e ative o ambiente virtual
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 4. Instale as dependências
+Ative o ambiente virtual (`.venv\Scripts\activate` no Windows ou `source .venv/bin/activate` no Linux/macOS).
 
 ```bash
 pip install -r requirements.txt
+python setup.py
+python app.py
 ```
 
-### 5. Configure o banco de dados
+Confira as configurações locais de conexão em `setup.py` e `database.py` antes de executar. Acesse http://127.0.0.1:5000.
 
-```bash
-python3 setup_db.py
-```
+## Organização
 
-### 6. Execute a aplicação
+| Caminho | Responsabilidade |
+|---|---|
+| `app.py` | Inicialização e registro dos blueprints |
+| `database.py` | Conexão com o banco |
+| `setup.py` | Criação do esquema relacional |
+| `clientes/`, `categorias/`, `produtos/`, `vendas/` | Módulos de negócio |
+| `dashboard/` | Painel |
+| `templates/`, `static/` | Interface web |
 
-```bash
-python3 app.py
-```
+## Status e próximos passos
 
-Acesse em http://127.0.0.1:5000
+Projeto educacional para execução local. Antes de uma implantação pública, é necessário externalizar credenciais e chave de sessão, desativar o modo debug e revisar validações e testes.
 
-## Estrutura do projeto
+## Créditos
 
-```
-ministore/
-├── app.py              # ponto de entrada da aplicação
-├── database.py         # conexão com o banco de dados
-├── setup_db.py         # script de criação do banco
-├── requirements.txt    # dependências do projeto
-├── static/
-│   ├── css/style.css   # estilos globais
-│   └── js/main.js      # javascript global
-├── dashboard/          # módulo de dashboard (fornecido)
-├── clientes/           # módulo de clientes (fornecido)
-├── categorias/         # módulo a implementar
-├── produtos/           # módulo a implementar
-└── vendas/             # módulo a implementar
-```
-
-## Módulos a implementar
-
-| Módulo | Status |
-|--------|--------|
-| Dashboard | ✅ Pronto |
-| Clientes | ✅ Pronto |
-| Categorias | 🔲 Implementar |
-| Produtos | 🔲 Implementar |
-| Vendas | 🔲 Implementar |
+Base didática: [repositório original do professor](https://github.com/gutosolar72/ministore). Os módulos de dashboard e clientes foram fornecidos na base acadêmica. Este repositório contém a versão de estudo e implementação dos módulos de categorias, produtos e vendas.
