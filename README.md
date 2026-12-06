@@ -31,7 +31,18 @@ python setup.py
 python app.py
 ```
 
-Confira as configurações locais de conexão em `setup.py` e `database.py` antes de executar. Acesse http://127.0.0.1:5000.
+Configure as variáveis de ambiente conforme necessário antes de executar:
+
+| Variável | Finalidade |
+|---|---|
+| `DB_HOST` | Servidor MariaDB local |
+| `DB_ADMIN_USER`, `DB_ADMIN_PASSWORD` | Conta administrativa para criar o esquema |
+| `DB_APP_PASSWORD` | Senha opcional para criar a conta dedicada `ministore` |
+| `DB_USER`, `DB_PASSWORD` | Credenciais usadas pela aplicação |
+| `FLASK_SECRET_KEY` | Chave de sessão estável e exclusiva do ambiente |
+| `FLASK_DEBUG` | Use `1` apenas para depuração local |
+
+Para usar a conta dedicada, configure `DB_USER=ministore` e `DB_PASSWORD` com a senha escolhida em `DB_APP_PASSWORD`. As variáveis devem ser exportadas no terminal; arquivos `.env` não são carregados automaticamente. Acesse http://127.0.0.1:5000.
 
 ## Organização
 
@@ -46,7 +57,7 @@ Confira as configurações locais de conexão em `setup.py` e `database.py` ante
 
 ## Status e próximos passos
 
-Projeto educacional para execução local. Antes de uma implantação pública, é necessário externalizar credenciais e chave de sessão, desativar o modo debug e revisar validações e testes.
+Projeto educacional para execução local. A configuração por ambiente foi introduzida e o modo debug está desativado por padrão. Antes de uma implantação pública, revise autenticação, CSRF, validações e testes, utilize uma conta de banco com privilégios mínimos e substitua quaisquer credenciais antigas que tenham sido utilizadas. As alterações ainda precisam de testes de execução com MariaDB.
 
 ## Créditos
 
