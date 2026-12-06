@@ -1,10 +1,11 @@
 # setup_db.py
+import os
 import mysql.connector
 
 conn = mysql.connector.connect(
-    host='localhost',
-    user='root',
-    password=''
+    host=os.environ.get('DB_HOST', 'localhost'),
+    user=os.environ.get('DB_ADMIN_USER', 'root'),
+    password=os.environ.get('DB_ADMIN_PASSWORD', '')
 )
 
 cursor = conn.cursor()
@@ -70,16 +71,11 @@ cursor.execute("""
     )
 """)
 
-cursor.execute("""
-    CREATE USER IF NOT EXISTS 'ministore'@'localhost'
-    IDENTIFIED BY '123mudar'
-""")
-
-cursor.execute("""
-    GRANT ALL PRIVILEGES ON ministore.* TO 'ministore'@'localhost'
-""")
-
-cursor.execute("FLUSH PRIVILEGES")
+# Optional dedicated local application account.
+app_password = os.environ.get('DB_APP_PASSWORD')
+if app_password:
+    cursor.execute("CREATE USER IF NOT EXISTS 'ministore'@'localhost' IDENTIFIED BY %s", (app_password,))
+    cursor.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ministore.* TO 'ministore'@'localhost'")
 
 cursor.close()
 conn.close()
